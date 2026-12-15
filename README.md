@@ -1755,3 +1755,7 @@ If you find AutoBrew useful, consider [sponsoring the project](https://github.co
 MIT License — see [LICENSE](LICENSE) for details.
 
 Copyright 2026 DigitalFreedom Global LLC.
+
+## Product facts for legal generation
+
+[Product-specific inputs and historical verification points](docs/legal/product-profile.md) are maintained in this repository. Shared templates remain in the canonical legal repository.
