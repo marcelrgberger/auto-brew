@@ -83,7 +83,7 @@ targets:
     settings:
       base:
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
-        PROVISIONING_PROFILE_SPECIFIER: "AutoBrew Developer ID"
+        PROVISIONING_PROFILE_SPECIFIER: "AutoBrew Developer ID LLC"
     scheme:
       testTargets:
         - AutoBrewTests
@@ -106,7 +106,7 @@ targets:
         INFOPLIST_FILE: WidgetExtension/Info.plist
         CODE_SIGN_ENTITLEMENTS: WidgetExtension/AutoBrewWidget.entitlements
         ENABLE_HARDENED_RUNTIME: true
-        PROVISIONING_PROFILE_SPECIFIER: "AutoBrew Widget Developer ID"
+        PROVISIONING_PROFILE_SPECIFIER: "AutoBrew Widget Developer ID LLC"
         # Extensions are always sandboxed on macOS even when the host app
         # is not — the App Group is what bridges the two.
         CODE_SIGN_INJECT_BASE_ENTITLEMENTS: false
