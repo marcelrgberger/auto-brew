@@ -1134,7 +1134,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = za.co.digitalfreedom.AutoBrew.WidgetExtension;
 				PRODUCT_NAME = AutoBrewWidget;
-				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Widget Developer ID";
+				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Widget Developer ID LLC";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -1303,7 +1303,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Developer ID";
+				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Developer ID LLC";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -1331,7 +1331,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Developer ID";
+				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Developer ID LLC";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -1351,7 +1351,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = za.co.digitalfreedom.AutoBrew.WidgetExtension;
 				PRODUCT_NAME = AutoBrewWidget;
-				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Widget Developer ID";
+				PROVISIONING_PROFILE_SPECIFIER = "AutoBrew Widget Developer ID LLC";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};

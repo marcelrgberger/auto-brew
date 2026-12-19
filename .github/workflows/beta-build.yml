@@ -9,9 +9,14 @@ on:
   push:
     branches: [test, beta]
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Verify signing and notarization without publishing a pre-release
+        type: boolean
+        default: false
 
 concurrency:
-  group: beta-build-${{ github.ref_name }}
+  group: beta-build-${{ github.ref_name }}-${{ inputs.verify_only && 'verify' || 'publish' }}
   cancel-in-progress: true
 
 permissions:
@@ -138,9 +143,9 @@ jobs:
               <key>provisioningProfiles</key>
               <dict>
                   <key>za.co.digitalfreedom.AutoBrew</key>
-                  <string>AutoBrew Developer ID</string>
+                  <string>AutoBrew Developer ID LLC</string>
                   <key>za.co.digitalfreedom.AutoBrew.WidgetExtension</key>
-                  <string>AutoBrew Widget Developer ID</string>
+                  <string>AutoBrew Widget Developer ID LLC</string>
               </dict>
           </dict>
           </plist>
@@ -173,7 +178,7 @@ jobs:
           API_KEY_ID: ${{ secrets.MACOS_APPSTORE_API_KEY_ID }}
           API_ISSUER_ID: ${{ secrets.MACOS_APPSTORE_API_ISSUER_ID }}
           TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-          CHANNEL: ${{ steps.version.outputs.channel }}
+          CHANNEL: ${{ inputs.verify_only && 'verify' || steps.version.outputs.channel }}
         run: |
           set -e
           mkdir -p build/dmg
@@ -190,7 +195,7 @@ jobs:
           # build-and-release.yml — Gatekeeper rejects the
           # primary-signature otherwise and beta testers see a
           # warning on first double-click.
-          codesign --sign "Developer ID Application: Berger & Rosenstock GbR ($TEAM_ID)" \
+          codesign --sign "Developer ID Application: DigitalFreedom Global LLC ($TEAM_ID)" \
                    --options runtime \
                    --timestamp \
                    "build/$DMG_NAME"
@@ -204,7 +209,15 @@ jobs:
           xcrun stapler staple "build/$DMG_NAME"
           echo "DMG_NAME=$DMG_NAME" >> "$GITHUB_ENV"
 
+      - name: Verify signed app and disk image
+        run: |
+          codesign --verify --deep --strict "build/export/$APP_NAME.app"
+          codesign --verify --strict "build/$DMG_NAME"
+          xcrun stapler validate "build/export/$APP_NAME.app"
+          xcrun stapler validate "build/$DMG_NAME"
+
       - name: Create or update Pre-Release
+        if: ${{ !inputs.verify_only }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}

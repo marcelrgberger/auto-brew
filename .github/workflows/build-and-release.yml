@@ -162,9 +162,9 @@ jobs:
               <key>provisioningProfiles</key>
               <dict>
                   <key>za.co.digitalfreedom.AutoBrew</key>
-                  <string>AutoBrew Developer ID</string>
+                  <string>AutoBrew Developer ID LLC</string>
                   <key>za.co.digitalfreedom.AutoBrew.WidgetExtension</key>
-                  <string>AutoBrew Widget Developer ID</string>
+                  <string>AutoBrew Widget Developer ID LLC</string>
               </dict>
           </dict>
           </plist>
@@ -214,7 +214,7 @@ jobs:
           # usable signature" — and brew audit refuses to ship the cask
           # to homebrew/cask. notarytool happily accepts an unsigned
           # DMG, so missing this step is silently downstream-breaking.
-          codesign --sign "Developer ID Application: Berger & Rosenstock GbR ($TEAM_ID)" \
+          codesign --sign "Developer ID Application: DigitalFreedom Global LLC ($TEAM_ID)" \
                    --options runtime \
                    --timestamp \
                    "build/$APP_NAME.dmg"
